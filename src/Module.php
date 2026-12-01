@@ -50,8 +50,8 @@ class Module extends \yii\base\Module
         static::heroku();
         static::cloudcube();
 
-        // Require an SMTP DSN on dev
-        $dsn = getenv('MAILER_DSN');
+        // Require an SMTP DSN on dev, falling back to the former MAILTRAP_DSN name
+        $dsn = getenv('MAILER_DSN') ?: getenv('MAILTRAP_DSN');
         if (Craft::$app->env === 'dev' && !$dsn) {
             throw new RuntimeException('MAILER_DSN environment variable is not set.');
         }
